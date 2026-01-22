@@ -1,0 +1,273 @@
+[gd_scene load_steps=34 format=4 uid="uid://8ysf11jdkdj0"]
+
+[ext_resource type="Script" uid="uid://besh3hphyraet" path="res://script/vitoria.gd" id="1_ov5mo"]
+[ext_resource type="Texture2D" uid="uid://bvg3t52am64tl" path="res://sprite/3 - Tropics/Background parts/5 - Sky_color.png" id="2_6llgo"]
+[ext_resource type="Texture2D" uid="uid://clo8fp3h5fq2g" path="res://sprite/3 - Tropics/Background parts/4 - Background_clouds.png" id="3_2ajha"]
+[ext_resource type="Texture2D" uid="uid://7pj4mfr6xkoe" path="res://sprite/3 - Tropics/Background parts/3 - Floating_clouds.png" id="4_cncrr"]
+[ext_resource type="Texture2D" uid="uid://l8nadn042qqj" path="res://sprite/3 - Tropics/Background parts/2 - Waters_version_2.png" id="5_o4xk5"]
+[ext_resource type="Texture2D" uid="uid://e0nlxyo0bglj" path="res://sprite/3 - Tropics/Terrain (16 x 16).png" id="6_53qvw"]
+[ext_resource type="Texture2D" uid="uid://b0ktmg2rp1dr5" path="res://sprite/personagem/idle_frames.png" id="7_7h5im"]
+[ext_resource type="Texture2D" uid="uid://b3pujldg80sil" path="res://sprite/hermie/3 - Hermie_Idle (32 x 32).png" id="8_xsepq"]
+[ext_resource type="Texture2D" uid="uid://c030p6abspmnx" path="res://sprite/3 - Skeleton/Twitching_Idle (32 x 32).png" id="9_a36pb"]
+[ext_resource type="FontFile" uid="uid://ch4q0hklh7xps" path="res://fonts/at01.ttf" id="10_no41t"]
+[ext_resource type="Texture2D" uid="uid://crikkk6kmby0j" path="res://sprite/interface/quitb.png" id="11_omlga"]
+[ext_resource type="BitMap" uid="uid://dk7rbkxkpfj2q" path="res://sprite/interface/quit.png" id="12_fh8go"]
+[ext_resource type="Texture2D" uid="uid://d1xwu1ul2dd54" path="res://sprite/interface/reload_menub.png" id="13_q21se"]
+[ext_resource type="BitMap" uid="uid://bhqal73cs2ls3" path="res://sprite/interface/reload_menu.png" id="14_7s0as"]
+[ext_resource type="Texture2D" uid="uid://hokrx1og85ad" path="res://sprite/interface/creditos_menub.png" id="15_ptxue"]
+[ext_resource type="BitMap" uid="uid://bbtmo2w0pns58" path="res://sprite/interface/creditos_menu.png" id="16_2sj14"]
+[ext_resource type="AudioStream" uid="uid://bpn71riixjtux" path="res://sounds/creditos.wav" id="17_6llgo"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_khphb"]
+texture = ExtResource("6_53qvw")
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+11:1/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+11:2/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+15:3/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+11:4/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+11:5/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+4:8/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_474y5"]
+sources/0 = SubResource("TileSetAtlasSource_khphb")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8a3v"]
+atlas = ExtResource("7_7h5im")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lm64"]
+atlas = ExtResource("7_7h5im")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wji14"]
+atlas = ExtResource("7_7h5im")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1fn1k"]
+atlas = ExtResource("7_7h5im")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6yqvj"]
+atlas = ExtResource("7_7h5im")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o17cp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8a3v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lm64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wji14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1fn1k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6yqvj")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q4a27"]
+atlas = ExtResource("8_xsepq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sf5qy"]
+atlas = ExtResource("8_xsepq")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nsanh"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_q4a27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sf5qy")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 7.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vr0c"]
+atlas = ExtResource("9_a36pb")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0v0e"]
+atlas = ExtResource("9_a36pb")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7765t"]
+atlas = ExtResource("9_a36pb")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbbu3"]
+atlas = ExtResource("9_a36pb")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_orh1g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vr0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0v0e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7765t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbbu3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Vitoria" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ov5mo")
+metadata/_edit_vertical_guides_ = [-59.0, 144.0]
+metadata/_edit_horizontal_guides_ = [94.0]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="Parallax2D" type="Parallax2D" parent="ParallaxBackground"]
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Parallax2D"]
+texture = ExtResource("2_6llgo")
+centered = false
+
+[node name="Parallax2D3" type="Parallax2D" parent="ParallaxBackground"]
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Parallax2D3"]
+texture = ExtResource("3_2ajha")
+centered = false
+
+[node name="Parallax2D2" type="Parallax2D" parent="ParallaxBackground"]
+repeat_size = Vector2(288, 0)
+autoscroll = Vector2(-25, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Parallax2D2"]
+texture = ExtResource("4_cncrr")
+centered = false
+
+[node name="Parallax2D4" type="Parallax2D" parent="ParallaxBackground"]
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Parallax2D4"]
+texture = ExtResource("5_o4xk5")
+centered = false
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAsAAAAEAAEAAAABAAsAAAAEAAEAAAACAAsAAAAEAAEAAAADAAsAAAAEAAEAAAAEAAsAAAAEAAEAAAAFAAsAAAAEAAEAAAAGAAsAAAAEAAEAAAAHAAsAAAAEAAEAAAAIAAsAAAAEAAEAAAAJAAsAAAAEAAEAAAAKAAsAAAAEAAEAAAALAAsAAAAEAAEAAAAMAAsAAAAEAAEAAAANAAsAAAAEAAEAAAAOAAsAAAAEAAEAAAAPAAsAAAAEAAEAAAAQAAsAAAAEAAEAAAARAAsAAAAEAAEAAAAAAAwAAAAEAAIAAAABAAwAAAAEAAIAAAACAAwAAAAEAAIAAAADAAwAAAAEAAIAAAAEAAwAAAAEAAIAAAAFAAwAAAAEAAIAAAAGAAwAAAAEAAIAAAAHAAwAAAAEAAIAAAAIAAwAAAAEAAIAAAAJAAwAAAAEAAIAAAAKAAwAAAAEAAIAAAALAAwAAAAEAAIAAAAMAAwAAAAEAAIAAAANAAwAAAAEAAIAAAAOAAwAAAAEAAIAAAAPAAwAAAAEAAIAAAAQAAwAAAAEAAIAAAARAAwAAAAEAAIAAAA=")
+tile_set = SubResource("TileSet_474y5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(144, 160)
+sprite_frames = SubResource("SpriteFrames_o17cp")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.72484684
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="."]
+position = Vector2(68, 161)
+sprite_frames = SubResource("SpriteFrames_nsanh")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.22234282
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="."]
+position = Vector2(217, 160)
+sprite_frames = SubResource("SpriteFrames_orh1g")
+autoplay = "default"
+frame_progress = 0.51650095
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 39.0
+offset_right = 271.0
+offset_bottom = 87.0
+theme_override_colors/font_color = Color(0.6901961, 0.35686275, 0.101960786, 1)
+theme_override_colors/font_outline_color = Color(0.41960785, 0.18039216, 0, 1)
+theme_override_constants/outline_size = 11
+theme_override_fonts/font = ExtResource("10_no41t")
+theme_override_font_sizes/font_size = 60
+text = "VOCE VENCEU!"
+
+[node name="TextureButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 187.0
+offset_top = 73.0
+offset_right = 251.0
+offset_bottom = 137.0
+texture_normal = ExtResource("11_omlga")
+texture_click_mask = ExtResource("12_fh8go")
+
+[node name="TextureButton2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 73.0
+offset_right = 100.0
+offset_bottom = 137.0
+texture_normal = ExtResource("13_q21se")
+texture_click_mask = ExtResource("14_7s0as")
+
+[node name="TextureButton3" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 73.0
+offset_right = 176.0
+offset_bottom = 137.0
+texture_normal = ExtResource("15_ptxue")
+texture_click_mask = ExtResource("16_2sj14")
+
+[node name="winner_sfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("17_6llgo")
+
+[connection signal="button_up" from="TextureButton" to="." method="_on_texture_button_button_up"]
+[connection signal="button_up" from="TextureButton2" to="." method="_on_texture_button_2_button_up"]
+[connection signal="button_up" from="TextureButton3" to="." method="_on_texture_button_3_button_up"]

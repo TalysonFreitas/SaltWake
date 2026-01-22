@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://vvoepwg7ivh"
+path="res://.godot/imported/iniciar_menu.png-c06a14e607ce8171ff5cbf6f699cca2e.res"
+
+[deps]
+
+source_file="res://sprite/interface/iniciar_menu.png"
+dest_files=["res://.godot/imported/iniciar_menu.png-c06a14e607ce8171ff5cbf6f699cca2e.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

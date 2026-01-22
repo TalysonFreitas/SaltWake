@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://br66v5gjaas7d"]
+
+[ext_resource type="PackedScene" uid="uid://cxgryfu6jm5v3" path="res://scene/player.tscn" id="1_drhme"]
+[ext_resource type="PackedScene" uid="uid://c6wwhdq1ye7oa" path="res://scene/garry.tscn" id="2_guiot"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_guiot"]
+size = Vector2(319, 43)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ppd22"]
+size = Vector2(20, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cebx"]
+size = Vector2(20, 92)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(142, 194)
+shape = SubResource("RectangleShape2D_guiot")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(120, 169)
+shape = SubResource("RectangleShape2D_ppd22")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-3, 142)
+shape = SubResource("RectangleShape2D_3cebx")
+
+[node name="player" parent="." instance=ExtResource("1_drhme")]
+position = Vector2(148, 125)
+
+[node name="enemy" parent="." instance=ExtResource("2_guiot")]
+position = Vector2(67, 137)

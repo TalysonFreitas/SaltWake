@@ -1,0 +1,73 @@
+[gd_scene load_steps=11 format=3 uid="uid://bh6pm8bohdhql"]
+
+[ext_resource type="Texture2D" uid="uid://bw8g37q2witt0" path="res://sprite/itens/gem_sprite.png" id="1_ayex0"]
+[ext_resource type="Script" uid="uid://b8eduqwxomv3b" path="res://script/cristal.gd" id="1_q4wdy"]
+[ext_resource type="AudioStream" uid="uid://ciqqc38eelyx2" path="res://sounds/gem.mp3" id="3_hlsbw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q4wdy"]
+atlas = ExtResource("1_ayex0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hlsbw"]
+atlas = ExtResource("1_ayex0")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eh74y"]
+atlas = ExtResource("1_ayex0")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkxiv"]
+atlas = ExtResource("1_ayex0")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvc6a"]
+atlas = ExtResource("1_ayex0")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t3y0b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q4wdy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hlsbw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eh74y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mkxiv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvc6a")
+}],
+"loop": true,
+"name": &"floating",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ce72r"]
+radius = 5.0
+height = 18.0
+
+[node name="cristal" type="Area2D"]
+collision_layer = 64
+collision_mask = 2
+script = ExtResource("1_q4wdy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_t3y0b")
+animation = &"floating"
+autoplay = "floating"
+frame_progress = 0.012014415
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("CapsuleShape2D_ce72r")
+
+[node name="colleted_cristal_sfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_hlsbw")
+volume_db = 5.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

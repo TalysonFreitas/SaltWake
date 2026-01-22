@@ -1,0 +1,64 @@
+[gd_scene load_steps=12 format=3 uid="uid://br66v5gjaas7d"]
+
+[ext_resource type="Texture2D" uid="uid://clvi4qwdlrf2w" path="res://sprite/3 - Tropics/Background parts/_Complete_static_BG_(288 x 208).png" id="1_3cebx"]
+[ext_resource type="PackedScene" uid="uid://cxgryfu6jm5v3" path="res://scene/player.tscn" id="1_drhme"]
+[ext_resource type="Texture2D" uid="uid://bvg3t52am64tl" path="res://sprite/3 - Tropics/Background parts/5 - Sky_color.png" id="2_tytcy"]
+[ext_resource type="PackedScene" uid="uid://bxo8owtsa6ufk" path="res://scene/camera.tscn" id="5_tytcy"]
+[ext_resource type="PackedScene" uid="uid://drxo8umla5xol" path="res://scene/coin.tscn" id="6_462ap"]
+[ext_resource type="PackedScene" uid="uid://davx404t5vltw" path="res://scene/chest.tscn" id="7_5qbti"]
+[ext_resource type="PackedScene" uid="uid://bfa8mssqov3ru" path="res://scene/hud.tscn" id="8_gvr3l"]
+[ext_resource type="PackedScene" uid="uid://b2t1hirpocgjk" path="res://scene/hermie.tscn" id="8_k01lb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_guiot"]
+size = Vector2(850.5, 43)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ppd22"]
+size = Vector2(20, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cebx"]
+size = Vector2(20, 92)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(407.75, 194)
+shape = SubResource("RectangleShape2D_guiot")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(112, 162)
+shape = SubResource("RectangleShape2D_ppd22")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(337, 149)
+shape = SubResource("RectangleShape2D_3cebx")
+
+[node name="CompleteStaticBg(288X208)" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(417, 105)
+scale = Vector2(2.9027777, 1)
+texture = ExtResource("1_3cebx")
+
+[node name="5SkyColor" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(415, 196)
+scale = Vector2(3.0069444, 0.23076923)
+texture = ExtResource("2_tytcy")
+
+[node name="player" parent="." node_paths=PackedStringArray("hud") instance=ExtResource("1_drhme")]
+position = Vector2(180, 121)
+hud = NodePath("../HUD")
+
+[node name="camera" parent="." instance=ExtResource("5_tytcy")]
+position = Vector2(180, 121)
+
+[node name="coin" parent="." instance=ExtResource("6_462ap")]
+position = Vector2(136, 132)
+
+[node name="chest" parent="." instance=ExtResource("7_5qbti")]
+position = Vector2(218, 161)
+
+[node name="HUD" parent="." instance=ExtResource("8_gvr3l")]
+
+[node name="hermie" parent="." instance=ExtResource("8_k01lb")]
+position = Vector2(261, 154)

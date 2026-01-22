@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cu0p2iiwsqup1"]
+
+[ext_resource type="Script" uid="uid://opog35ypuw7y" path="res://script/winzone.gd" id="1_822uk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_822uk"]
+size = Vector2(20, 221)
+
+[node name="winzone" type="Area2D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_822uk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 100.5)
+shape = SubResource("RectangleShape2D_822uk")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://bfa8mssqov3ru"]
+
+[ext_resource type="Script" uid="uid://phshngninch7" path="res://script/hud.gd" id="1_v26o2"]
+[ext_resource type="Texture2D" uid="uid://bhff4pkeyfyg7" path="res://sprite/itens/moeda.png" id="2_vlq7n"]
+[ext_resource type="FontFile" uid="uid://ch4q0hklh7xps" path="res://fonts/at01.ttf" id="3_2u6ya"]
+[ext_resource type="Texture2D" uid="uid://bwdv3j2ilmnr6" path="res://sprite/itens/gem.png" id="4_n1fvf"]
+
+[node name="HUD" type="CanvasLayer" groups=["hud"]]
+script = ExtResource("1_v26o2")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control"]
+layout_mode = 1
+offset_right = 129.0
+offset_bottom = 17.0
+
+[node name="TextureRect" type="TextureRect" parent="Control/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_vlq7n")
+stretch_mode = 3
+
+[node name="MoedasLabel" type="Label" parent="Control/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_2u6ya")
+theme_override_font_sizes/font_size = 20
+text = "000"
+
+[node name="TextureRect2" type="TextureRect" parent="Control/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("4_n1fvf")
+stretch_mode = 3
+
+[node name="CristaisLabel" type="Label" parent="Control/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_2u6ya")
+theme_override_font_sizes/font_size = 20
+text = "000"

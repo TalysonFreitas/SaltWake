@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://dk7rbkxkpfj2q"
+path="res://.godot/imported/quit.png-faeb9867544916c1a6dfb7d90d98e02b.res"
+
+[deps]
+
+source_file="res://sprite/interface/quit.png"
+dest_files=["res://.godot/imported/quit.png-faeb9867544916c1a6dfb7d90d98e02b.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

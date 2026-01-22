@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://cr6oxgfi3lld8"
+path="res://.godot/imported/opcoes_menu.png-c97445e20c63f244d1c797e4b5d96a32.res"
+
+[deps]
+
+source_file="res://sprite/interface/opcoes_menu.png"
+dest_files=["res://.godot/imported/opcoes_menu.png-c97445e20c63f244d1c797e4b5d96a32.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

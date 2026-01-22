@@ -1,0 +1,70 @@
+[gd_scene load_steps=10 format=3 uid="uid://davx404t5vltw"]
+
+[ext_resource type="Script" uid="uid://dvhrpt2t5lw7h" path="res://script/chest.gd" id="1_c0k1r"]
+[ext_resource type="Texture2D" uid="uid://bqwj3kyjsw462" path="res://sprite/itens/bau.png" id="2_cettl"]
+[ext_resource type="AudioStream" uid="uid://mq7jw0dkt201" path="res://sounds/chest.wav" id="3_cettl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26vdv"]
+size = Vector2(24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgh66"]
+atlas = ExtResource("2_cettl")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_num40"]
+atlas = ExtResource("2_cettl")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqyof"]
+atlas = ExtResource("2_cettl")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45vfh"]
+atlas = ExtResource("2_cettl")
+region = Rect2(64, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d75my"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bgh66")
+}],
+"loop": true,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_num40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pqyof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45vfh")
+}],
+"loop": false,
+"name": &"open",
+"speed": 6.0
+}]
+
+[node name="chest" type="Area2D"]
+collision_layer = 64
+collision_mask = 2
+script = ExtResource("1_c0k1r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_26vdv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_d75my")
+animation = &"close"
+
+[node name="open_sfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_cettl")
+volume_db = 10.0
+attenuation = 0.2030631
+panning_strength = 2.66
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

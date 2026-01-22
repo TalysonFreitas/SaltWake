@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3 uid="uid://br66v5gjaas7d"]
+
+[ext_resource type="Texture2D" uid="uid://b8xja6acgdq78" path="res://sprite/3 - Tropics/Background parts/_Complete_static_BG_(288 x 208).png" id="1_3cebx"]
+[ext_resource type="PackedScene" uid="uid://cxgryfu6jm5v3" path="res://scene/player.tscn" id="1_drhme"]
+[ext_resource type="PackedScene" uid="uid://db5ygs0oquyr0" path="res://scene/esqueleto.tscn" id="2_guiot"]
+[ext_resource type="Texture2D" uid="uid://b0sscafi0ffxr" path="res://sprite/3 - Tropics/Background parts/5 - Sky_color.png" id="2_tytcy"]
+[ext_resource type="PackedScene" uid="uid://bxo8owtsa6ufk" path="res://scene/camera.tscn" id="5_tytcy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_guiot"]
+size = Vector2(850.5, 43)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ppd22"]
+size = Vector2(20, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cebx"]
+size = Vector2(20, 92)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(407.75, 194)
+shape = SubResource("RectangleShape2D_guiot")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(112, 162)
+shape = SubResource("RectangleShape2D_ppd22")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(337, 149)
+shape = SubResource("RectangleShape2D_3cebx")
+
+[node name="CompleteStaticBg(288X208)" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(417, 105)
+scale = Vector2(2.9027777, 1)
+texture = ExtResource("1_3cebx")
+
+[node name="5SkyColor" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(415, 196)
+scale = Vector2(3.0069444, 0.23076923)
+texture = ExtResource("2_tytcy")
+
+[node name="player" parent="." instance=ExtResource("1_drhme")]
+position = Vector2(180, 121)
+
+[node name="esqueleto" parent="." instance=ExtResource("2_guiot")]
+position = Vector2(73, 149)
+
+[node name="camera" parent="." instance=ExtResource("5_tytcy")]
+position = Vector2(180, 121)

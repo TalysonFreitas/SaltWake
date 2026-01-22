@@ -1,0 +1,96 @@
+[gd_scene load_steps=14 format=3 uid="uid://c6wwhdq1ye7oa"]
+
+[ext_resource type="Script" uid="uid://bb6aanovk3eu2" path="res://script/garry.gd" id="1_gw2fo"]
+[ext_resource type="Texture2D" uid="uid://b1wnhh8stdi6e" path="res://sprite/hermie/3 - Hermie_Hiding_&_Peek (32 x 32).png" id="2_d2p8e"]
+[ext_resource type="Texture2D" uid="uid://b3pujldg80sil" path="res://sprite/hermie/3 - Hermie_Idle (32 x 32).png" id="3_703s5"]
+[ext_resource type="Texture2D" uid="uid://cq6td6xsjnj2t" path="res://sprite/hermie/3 - Hermie_Crawling (32 x 32).png" id="4_etp78"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo5yc"]
+atlas = ExtResource("2_d2p8e")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jotn"]
+atlas = ExtResource("2_d2p8e")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ol4i"]
+atlas = ExtResource("3_703s5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmaaq"]
+atlas = ExtResource("3_703s5")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0pfn"]
+atlas = ExtResource("4_etp78")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ilx8c"]
+atlas = ExtResource("4_etp78")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fln7w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uo5yc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jotn")
+}],
+"loop": true,
+"name": &"hiding",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ol4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmaaq")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0pfn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ilx8c")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gw2fo"]
+size = Vector2(6, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_medgv"]
+size = Vector2(9, 9.5)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_gw2fo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -10)
+sprite_frames = SubResource("SpriteFrames_fln7w")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-5, 1)
+shape = SubResource("RectangleShape2D_gw2fo")
+
+[node name="hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(4.5, 0.75)
+shape = SubResource("RectangleShape2D_medgv")
+debug_color = Color(0.99466485, 0, 0.22583735, 0.41960785)
+
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]

@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://bogani2iqaryb"]
+
+[ext_resource type="Script" uid="uid://cdlbr62vuhh82" path="res://script/bone.gd" id="1_ukln3"]
+[ext_resource type="Texture2D" uid="uid://d4jv78t8x43ld" path="res://sprite/3 - Skeleton/Spinning_Bone (16 x 16).png" id="2_t3w5a"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_afavl"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qs7ao"]
+radius = 7.0
+
+[node name="bone" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_ukln3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_t3w5a")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_afavl")
+
+[node name="HitArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea"]
+shape = SubResource("CircleShape2D_qs7ao")
+debug_color = Color(0.99241704, 0, 0.25868508, 0.41960785)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]

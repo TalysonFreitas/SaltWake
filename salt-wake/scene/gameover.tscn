@@ -1,0 +1,59 @@
+[gd_scene load_steps=9 format=3 uid="uid://bp5i4qi1s050x"]
+
+[ext_resource type="Script" uid="uid://c0gf8punsvj50" path="res://script/gameover.gd" id="1_prwty"]
+[ext_resource type="Texture2D" uid="uid://sq4nwknwhnt5" path="res://sprite/interface/gameover.png" id="2_88lim"]
+[ext_resource type="Texture2D" uid="uid://d1xwu1ul2dd54" path="res://sprite/interface/reload_menub.png" id="3_0vvtt"]
+[ext_resource type="BitMap" uid="uid://bhqal73cs2ls3" path="res://sprite/interface/reload_menu.png" id="4_4q3rl"]
+[ext_resource type="Texture2D" uid="uid://crikkk6kmby0j" path="res://sprite/interface/quitb.png" id="5_85pid"]
+[ext_resource type="BitMap" uid="uid://dk7rbkxkpfj2q" path="res://sprite/interface/quit.png" id="6_u1iul"]
+[ext_resource type="AudioStream" uid="uid://d4cmf1hqhasf7" path="res://sounds/gameover.mp3" id="7_88lim"]
+[ext_resource type="AudioStream" uid="uid://c13ntrooi003h" path="res://sounds/gameover_music.wav" id="8_0vvtt"]
+
+[node name="gameover" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_prwty")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 289.0
+offset_bottom = 208.0
+color = Color(0, 0, 0, 1)
+
+[node name="Gameover" type="Sprite2D" parent="."]
+position = Vector2(144, 93.75)
+scale = Vector2(2.0820315, 1.7239584)
+texture = ExtResource("2_88lim")
+
+[node name="reset" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 118.0
+offset_right = 136.0
+offset_bottom = 182.0
+texture_normal = ExtResource("3_0vvtt")
+texture_click_mask = ExtResource("4_4q3rl")
+
+[node name="exit" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 153.0
+offset_top = 118.0
+offset_right = 217.0
+offset_bottom = 182.0
+texture_normal = ExtResource("5_85pid")
+texture_click_mask = ExtResource("6_u1iul")
+
+[node name="gameover_sfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_88lim")
+volume_db = 6.0
+
+[node name="gameover_music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_0vvtt")
+
+[connection signal="button_up" from="reset" to="." method="_on_reset_button_up"]
+[connection signal="button_up" from="exit" to="." method="_on_exit_button_up"]

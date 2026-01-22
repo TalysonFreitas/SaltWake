@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bxo8owtsa6ufk"]
+
+[ext_resource type="Script" uid="uid://dntrbdmxt54f6" path="res://script/camera.gd" id="1_udtsv"]
+
+[node name="camera" type="Camera2D"]
+limit_left = 0
+limit_bottom = 208
+position_smoothing_enabled = true
+script = ExtResource("1_udtsv")

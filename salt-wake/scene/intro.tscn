@@ -1,0 +1,84 @@
+[gd_scene load_steps=12 format=3 uid="uid://dy8af6xfg66uk"]
+
+[ext_resource type="Script" uid="uid://27407b14l3ry" path="res://script/intro.gd" id="1_3rl4h"]
+[ext_resource type="Texture2D" uid="uid://c411rjwvtsqfp" path="res://sprite/interface/iniciar_menub.png" id="2_4k0w2"]
+[ext_resource type="BitMap" uid="uid://vvoepwg7ivh" path="res://sprite/interface/iniciar_menu.png" id="3_ojq7p"]
+[ext_resource type="Texture2D" uid="uid://hokrx1og85ad" path="res://sprite/interface/creditos_menub.png" id="6_uko4x"]
+[ext_resource type="BitMap" uid="uid://bbtmo2w0pns58" path="res://sprite/interface/creditos_menu.png" id="7_xfjbm"]
+[ext_resource type="Texture2D" uid="uid://bvg3t52am64tl" path="res://sprite/3 - Tropics/Background parts/5 - Sky_color.png" id="8_mbdny"]
+[ext_resource type="Texture2D" uid="uid://clo8fp3h5fq2g" path="res://sprite/3 - Tropics/Background parts/4 - Background_clouds.png" id="9_bv5vb"]
+[ext_resource type="Texture2D" uid="uid://7pj4mfr6xkoe" path="res://sprite/3 - Tropics/Background parts/3 - Floating_clouds.png" id="10_h2ddn"]
+[ext_resource type="AudioStream" uid="uid://byp6hg7sc0kbi" path="res://sounds/intro.wav" id="11_h86oa"]
+[ext_resource type="Texture2D" uid="uid://l8nadn042qqj" path="res://sprite/3 - Tropics/Background parts/2 - Waters_version_2.png" id="11_kkpjs"]
+[ext_resource type="Texture2D" uid="uid://c88oj1vvlodkg" path="res://sprite/interface/title.png" id="12_3cfdj"]
+
+[node name="intro" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3rl4h")
+
+[node name="TextureButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 107.0
+offset_right = 176.0
+offset_bottom = 171.0
+texture_normal = ExtResource("2_4k0w2")
+texture_click_mask = ExtResource("3_ojq7p")
+
+[node name="TextureButton3" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 139.0
+offset_right = 176.0
+offset_bottom = 203.0
+texture_normal = ExtResource("6_uko4x")
+texture_click_mask = ExtResource("7_xfjbm")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="4" type="Parallax2D" parent="ParallaxBackground"]
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/4"]
+texture = ExtResource("8_mbdny")
+centered = false
+
+[node name="3" type="Parallax2D" parent="ParallaxBackground"]
+repeat_size = Vector2(288, 0)
+autoscroll = Vector2(20, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/3"]
+texture = ExtResource("9_bv5vb")
+centered = false
+
+[node name="2" type="Parallax2D" parent="ParallaxBackground"]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(288, 0)
+autoscroll = Vector2(-25, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/2"]
+texture = ExtResource("10_h2ddn")
+centered = false
+
+[node name="1" type="Parallax2D" parent="ParallaxBackground"]
+repeat_size = Vector2(288, 0)
+autoscroll = Vector2(35, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/1"]
+texture = ExtResource("11_kkpjs")
+centered = false
+
+[node name="Title" type="Sprite2D" parent="."]
+position = Vector2(144.00002, 85)
+scale = Vector2(2.1874998, 1.8125001)
+texture = ExtResource("12_3cfdj")
+
+[node name="intro_sfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_h86oa")
+
+[connection signal="button_up" from="TextureButton" to="." method="_on_texture_button_button_up"]
+[connection signal="button_up" from="TextureButton3" to="." method="_on_texture_button_3_button_up"]

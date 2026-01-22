@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://bbtmo2w0pns58"
+path="res://.godot/imported/creditos_menu.png-9faed5952fd70a08b24b5d904398b100.res"
+
+[deps]
+
+source_file="res://sprite/interface/creditos_menu.png"
+dest_files=["res://.godot/imported/creditos_menu.png-9faed5952fd70a08b24b5d904398b100.res"]
+
+[params]
+
+create_from=0
+threshold=0.5
